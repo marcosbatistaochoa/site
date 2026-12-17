@@ -24,8 +24,8 @@ Updated 2026-12-16.
 1. The user liked all three, Tray and Desk most (2026-12-16); this style is
    the bar for any later drawing. Chosen: option 3. Desk is live on the home
    page since 2026-12-16 (`node iso/home.mjs` refills it between the
-   `<!-- desk -->` markers; labels say "where the work happens" and
-   "always on", no sample numbers on the public page). Tray waits for a
+   `<!-- desk -->` markers; no labels (the user, 2026-12-16: "remove the labels for now");
+   `desk(seed, { labels: false })`). Tray waits for a
    projects section. Then refine it and put it on
    `index.html`; deploy only on the user's yes.
 2. Animation: lights on in order, modules rising, layers assembling, with

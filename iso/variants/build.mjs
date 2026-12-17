@@ -151,7 +151,7 @@ export function desk(seed, opts = {}) {
   const server = { x: 136, y: 0, z: 0, w: 44, d: 58, h: 64 };
   const phone = { x: 120, y: 72, z: 0, w: 24, d: 44, h: 2.5 };
   const lit = 3 + Math.floor(rnd() * 4);
-  const rowH = 44;
+  const rowH = opts.labels === false ? 0 : 44;
   const f = frame([base, screen, server, phone], { width: W, pad: 20 });
   const v = view({ scale: f.scale, origin: [f.origin[0], f.origin[1] + rowH] });
   const sy = screen.y + screen.d, bz = base.z + base.h;
@@ -181,10 +181,10 @@ export function desk(seed, opts = {}) {
     solid(v.box(base)) + etch(keys.join('') + pad) +
     solid(v.box(server)) + etch(slots + vents) + lights +
     solid(v.box(phone)) + etch(phoneEtch) +
-    rowLabels(v, rowH, [
+    (opts.labels === false ? "" : rowLabels(v, rowH, [
       { at: [52, sy, 66], name: 'Laptop', value: 'where the work happens' },
       { at: [158, 29, 64], name: 'Server', value: opts.serverValue ?? `${lit} of 6 services up` },
-    ]);
+    ]));
   return svgWrap(f.height + rowH, body, 'A laptop, a home server and a phone on one desk');
 }
 

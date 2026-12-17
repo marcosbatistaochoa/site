@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { desk } from './variants/build.mjs';
 
-const svg = desk('Ra9wT4', { serverValue: 'always on' });
+const svg = desk('Ra9wT4', { labels: false });
 const page = readFileSync('index.html', 'utf-8');
 const next = page.replace(/<!-- desk -->[\s\S]*<!-- \/desk -->/, `<!-- desk -->\n${svg}\n<!-- /desk -->`);
 if (next === page && !page.includes(svg)) throw new Error('index.html has no <!-- desk --> markers');
