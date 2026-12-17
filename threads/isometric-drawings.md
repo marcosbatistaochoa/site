@@ -21,7 +21,9 @@ Updated 2026-12-16.
 
 ## Next
 
-1. The user picks a variant (or mixes). Then refine it and put it on
+1. The user liked all three, Tray and Desk most (2026-12-16); this style is
+   the bar for any later drawing. Ask which of the two goes on the home page
+   (or both, one per section). Then refine it and put it on
    `index.html`; deploy only on the user's yes.
 2. Animation: lights on in order, modules rising, layers assembling, with
    `prefers-reduced-motion` respected.
