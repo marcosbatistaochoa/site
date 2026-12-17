@@ -21,3 +21,10 @@ budget app's sign-in. The full site comes later.
 - `privacy.html` must match what the apps actually do. Change an app's data
   use, change this page in the same piece of work.
 - No secrets, no AIER data, nothing private about anyone.
+- Illustrations: `iso/iso.js` is our own isometric SVG kernel (written
+  2026-12-16, no licence ties). Test with `node --test iso/iso.test.mjs`;
+  `iso/examples/server.mjs <out.svg> <n>` draws a server with n of 8 lights
+  lit. Colours come from CSS variables (`--paper`, `--ink`, `--accent`).
+  Render every drawing to PNG and look at it before it ships. Drawing style
+  rules we follow came from the checked Smintfy skill:
+  `ai-system/docs/research/links/2026-12-16-isometric-technical-drawing.md`.
