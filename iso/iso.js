@@ -74,13 +74,61 @@ export function view({ scale, origin: [ox, oy] }) {
   /** A polyline through world points, open. */
   const polyline = (worldPts) => path(worldPts.map(at), false);
 
-  /** The three visible faces of a box: { top, front, side }. */
+  /**
+   * The three visible faces of a box, unstroked, plus `edges`: its outline and
+   * the three creases at the near top corner, stroked once so lines never double.
+   */
   const box = ({ x, y, z, w, d, h }) => {
     const X = x + w, Y = y + d, Z = z + h;
     return {
       top: poly([[x, y, Z], [X, y, Z], [X, Y, Z], [x, Y, Z]]),
       front: poly([[x, Y, z], [X, Y, z], [X, Y, Z], [x, Y, Z]]),
       side: poly([[X, y, z], [X, Y, z], [X, Y, Z], [X, y, Z]]),
+      edges:
+        poly([[x, y, Z], [X, y, Z], [X, y, z], [X, Y, z], [x, Y, z], [x, Y, Z]]) +
+        line([X, Y, Z], [X, Y, z]) + line([X, Y, Z], [x, Y, Z]) + line([X, Y, Z], [X, y, Z]),
+    };
+  };
+
+  /** Convex hull of screen points, as a closed path. */
+  const hull = (pts) => {
+    const p = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const half = (list) => {
+      const out = [];
+      for (const q of list) {
+        while (out.length >= 2 && cross(out[out.length - 2], out[out.length - 1], q) <= 0) out.pop();
+        out.push(q);
+      }
+      out.pop();
+      return out;
+    };
+    return path([...half(p), ...half([...p].reverse())]);
+  };
+
+  /**
+   * A box with its lid off. Paint in this order: `outer` faces and edges, then
+   * inside a clip of `clip`: `wallFront`, `wallSide`, `floor`, `wallEdges`, the contents,
+   * then `rim`. `lift` is how far contents may rise above the walls; the clip
+   * lets them show above the rim and hides them behind the near walls.
+   * `inside` is the box contents stand in.
+   */
+  const openBox = ({ x, y, z, w, d, h, wall = 4, floor = 4, lift = 0 }) => {
+    const X = x + w, Y = y + d, Z = z + h;
+    const ix = x + wall, iy = y + wall, IX = X - wall, IY = Y - wall, fz = z + floor;
+    const hole = [[ix, iy, Z], [IX, iy, Z], [IX, IY, Z], [ix, IY, Z]];
+    const raised = hole.map(([a, b, c]) => [a, b, c + lift]);
+    const outer = box({ x, y, z, w, d, h });
+    return {
+      outer: { ...outer, top: outer.top + poly(hole) },
+      // The far inner walls: one faces +y (shade like a front), one +x (like a side).
+      wallFront: poly([[ix, iy, fz], [IX, iy, fz], [IX, iy, Z], [ix, iy, Z]]),
+      wallSide: poly([[ix, iy, fz], [ix, IY, fz], [ix, IY, Z], [ix, iy, Z]]),
+      floor: poly([[ix, iy, fz], [IX, iy, fz], [IX, IY, fz], [ix, IY, fz]]),
+      wallEdges: line([ix, iy, fz], [ix, iy, Z]) + line([ix, iy, fz], [IX, iy, fz]) + line([ix, iy, fz], [ix, IY, fz]),
+      rim: poly(hole),
+      clip: hull([...hole, ...raised].map(at)),
+      inside: { x: ix, y: iy, z: fz, w: IX - ix, d: IY - iy, h: Z - fz },
     };
   };
 
@@ -117,5 +165,5 @@ export function view({ scale, origin: [ox, oy] }) {
   /** The screen translate that moves a part by a world offset. */
   const move = (dx, dy, dz) => [(dx - dy) * COS30 * scale, ((dx + dy) * SIN30 - dz) * scale];
 
-  return { at, path, poly, line, polyline, box, circle, circlePts, cylinder, move, scale };
+  return { at, path, poly, line, polyline, box, openBox, hull, circle, circlePts, cylinder, move, scale };
 }
