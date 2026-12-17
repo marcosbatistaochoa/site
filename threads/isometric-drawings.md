@@ -17,7 +17,7 @@ Updated 2026-12-16.
 - `iso/variants/build.mjs <out.html>` writes the variants page: Tray (seed
   k7Qm2x), Stack (Zx3pLw), Desk (Ra9wT4), in the site's colours, light and
   dark. Private artifact: https://claude.ai/artifact/WTMSX8XUXxUVa8tmL2vT6m
-  (slug ee86f4ac-24d0-4a29-96c6-498b78ea8cae). Nothing deployed.
+  (slug ee86f4ac-24d0-4a29-96c6-498b78ea8cae).
 
 ## Next
 
