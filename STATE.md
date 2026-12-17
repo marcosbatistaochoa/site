@@ -9,7 +9,7 @@ from dabox by Caddy since 2026-10-12 (commit 285a4ff).
 
 ## Next, in order
 
-1. **Isometric drawings for the site** (`threads/isometric-drawings.md`).
+1. **Isometric drawings for the site** (`threads/isometric-drawings.md`). Desk drawing live on the home page 2026-12-16; Tray waits for a projects section; animation next.
    Our own kernel `iso/iso.js` and a server example exist (aeba078). Next:
    three variants of a home-page drawing on one private page, the user picks
    by eye; then animation.

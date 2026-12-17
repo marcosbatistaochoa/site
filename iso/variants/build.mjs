@@ -144,7 +144,7 @@ function stack(seed) {
 }
 
 // ---------- C. Desk: laptop, home server and phone on one surface ----------
-function desk(seed) {
+export function desk(seed, opts = {}) {
   const rnd = rngFrom(seed);
   const base = { x: 0, y: 22, z: 0, w: 104, d: 68, h: 4 };
   const screen = { x: 0, y: 18, z: 2, w: 104, d: 4, h: 66 };
@@ -183,7 +183,7 @@ function desk(seed) {
     solid(v.box(phone)) + etch(phoneEtch) +
     rowLabels(v, rowH, [
       { at: [52, sy, 66], name: 'Laptop', value: 'where the work happens' },
-      { at: [158, 29, 64], name: 'Server', value: `${lit} of 6 services up` },
+      { at: [158, 29, 64], name: 'Server', value: opts.serverValue ?? `${lit} of 6 services up` },
     ]);
   return svgWrap(f.height + rowH, body, 'A laptop, a home server and a phone on one desk');
 }
@@ -249,4 +249,4 @@ ${variants.map((x) => `<section id="${x.key}">
 </body>
 </html>
 `;
-writeFileSync(out, html, { encoding: 'utf-8' });
+if (out) writeFileSync(out, html, { encoding: "utf-8" });
